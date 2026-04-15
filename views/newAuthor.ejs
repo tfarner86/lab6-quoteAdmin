@@ -1,0 +1,31 @@
+<%- include("partials/header") %>
+
+<div class="container mt-4">
+  <h2 class="mb-4 text-secondary">Add New Author</h2>
+
+  <% if (typeof message !== "undefined") { %>
+    <div class="alert alert-success"><%= message %></div>
+  <% } %>
+
+  <form method="POST" action="/author/new" class="card p-4 shadow-sm">
+
+    <div class="mb-3">
+      <label class="form-label fw-bold">First Name</label>
+      <input type="text" name="fName" class="form-control" required>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label fw-bold">Last Name</label>
+      <input type="text" name="lName" class="form-control" required>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label fw-bold">Date of Birth</label>
+      <input type="date" name="birthDate" class="form-control" required>
+    </div>
+
+    <button class="btn btn-secondary w-100">Add Author</button>
+  </form>
+</div>
+
+<%- include("partials/footer") %>

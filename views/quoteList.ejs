@@ -1,0 +1,98 @@
+<%- include("partials/header") %>
+
+<div class="container mt-4">
+  <h2 class="mb-4 text-secondary">Quotes</h2>
+
+  <div class="card shadow-sm">
+    <div class="card-body p-0">
+
+      <table class="table table-striped table-hover mb-0">
+        <thead class="table-secondary">
+  <tr>
+    <th>
+      <a href="/quotes?sort=quote&order=<%= sort === 'quote' && order === 'ASC' ? 'desc' : 'asc' %>" class="text-decoration-none text-dark">
+        Quote
+        <% if (sort === 'quote') { %>
+          <% if (order === 'ASC') { %>
+            <i class="bi bi-caret-up-fill"></i>
+          <% } else { %>
+            <i class="bi bi-caret-down-fill"></i>
+          <% } %>
+        <% } %>
+      </a>
+    </th>
+
+    <th>
+      <a href="/quotes?sort=firstName&order=<%= sort === 'firstName' && order === 'ASC' ? 'desc' : 'asc' %>" class="text-decoration-none text-dark">
+        Author
+        <% if (sort === 'firstName') { %>
+          <% if (order === 'ASC') { %>
+            <i class="bi bi-caret-up-fill"></i>
+          <% } else { %>
+            <i class="bi bi-caret-down-fill"></i>
+          <% } %>
+        <% } %>
+      </a>
+    </th>
+
+    <th>
+      <a href="/quotes?sort=category&order=<%= sort === 'category' && order === 'ASC' ? 'desc' : 'asc' %>" class="text-decoration-none text-dark">
+        Category
+        <% if (sort === 'category') { %>
+          <% if (order === 'ASC') { %>
+            <i class="bi bi-caret-up-fill"></i>
+          <% } else { %>
+            <i class="bi bi-caret-down-fill"></i>
+          <% } %>
+        <% } %>
+      </a>
+    </th>
+
+    <th>
+      <a href="/quotes?sort=likes&order=<%= sort === 'likes' && order === 'ASC' ? 'desc' : 'asc' %>" class="text-decoration-none text-dark">
+        Likes
+        <% if (sort === 'likes') { %>
+          <% if (order === 'ASC') { %>
+            <i class="bi bi-caret-up-fill"></i>
+          <% } else { %>
+            <i class="bi bi-caret-down-fill"></i>
+          <% } %>
+        <% } %>
+      </a>
+    </th>
+
+    <th style="width: 180px;">Actions</th>
+  </tr>
+</thead>
+
+
+
+        <tbody>
+          <% quotes.forEach(q => { %>
+            <tr>
+              <td><%= q.quote %></td>
+              <td><%= q.firstName %> <%= q.lastName %></td>
+              <td><%= q.category %></td>
+              <td><%= q.likes %></td>
+              <td>
+                <a href="/quote/edit?quoteId=<%= q.quoteId %>" 
+                   class="btn btn-sm btn-outline-primary me-2">
+                  Edit
+                </a>
+
+                <a href="/quote/delete?quoteId=<%= q.quoteId %>" 
+                   class="btn btn-sm btn-outline-danger">
+                  Delete
+                </a>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+
+      </table>
+
+    </div>
+  </div>
+</div>
+
+<%- include("partials/footer") %>

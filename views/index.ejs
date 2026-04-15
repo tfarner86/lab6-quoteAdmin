@@ -1,0 +1,48 @@
+<%- include("partials/header") %>
+
+<div class="container mt-5">
+
+  <div class="text-center mb-4">
+    <h2 class="text-secondary">Famous Quotes — Admin Dashboard</h2>
+    <p class="text-muted">Manage authors and quotes using the tools below</p>
+  </div>
+
+  <div class="row g-4">
+
+    <!-- Add Author -->
+    <div class="col-md-6 col-lg-3">
+      <div class="card shadow-sm text-center p-3">
+        <h5 class="mb-3">Add Author</h5>
+        <a href="/author/new" class="btn btn-secondary w-100">Add</a>
+      </div>
+    </div>
+
+    <!-- Add Quote -->
+    <div class="col-md-6 col-lg-3">
+      <div class="card shadow-sm text-center p-3">
+        <h5 class="mb-3">Add Quote</h5>
+        <a href="/quote/new" class="btn btn-secondary w-100">Add</a>
+      </div>
+    </div>
+
+    <!-- List Authors -->
+    <div class="col-md-6 col-lg-3">
+      <div class="card shadow-sm text-center p-3">
+        <h5 class="mb-3">List Authors</h5>
+        <a href="/authors" class="btn btn-outline-primary w-100">View</a>
+      </div>
+    </div>
+
+    <!-- List Quotes -->
+    <div class="col-md-6 col-lg-3">
+      <div class="card shadow-sm text-center p-3">
+        <h5 class="mb-3">List Quotes</h5>
+        <a href="/quotes" class="btn btn-outline-primary w-100">View</a>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<%- include("partials/footer") %>

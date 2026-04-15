@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <%- include("partials/header") %>
+
+<div class="container mt-4">
+    <h1>Edit Quote</h1>
+
+<form method="POST" action="/quote/edit">
+  <input type="hidden" name="quoteId" value="<%= quoteInfo.quoteId %>">
+
+  Quote:<br>
+  <textarea name="quote" rows="4" cols="50"><%= quoteInfo.quote %></textarea><br><br>
+
+  Author:<br>
+  <select name="authorId">
+    <% authors.forEach(a => { %>
+      <option value="<%= a.authorId %>"
+        <%= a.authorId == quoteInfo.authorId ? "selected" : "" %>>
+        <%= a.firstName %> <%= a.lastName %>
+      </option>
+    <% }) %>
+  </select><br><br>
+
+  Category:<br>
+  <input type="text" name="category" value="<%= quoteInfo.category %>"><br><br>
+
+  Likes:<br>
+  <input type="number" name="likes" value="<%= quoteInfo.likes %>"><br><br>
+
+  <button>Update Quote</button>
+</form>
+
+</div>
+
+<%- include("partials/footer") %>
+</body>
+</html>
